@@ -55,13 +55,19 @@
           <button class="button button-primary button-block" type="submit"><span>Sign in</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
-        <div class="divider"><span>or try a demo</span></div>
-        <div class="demo-row">
-          <button type="button" class="button button-secondary" data-demo="lead">Lead</button>
-          <button type="button" class="button button-secondary" data-demo="mentor">Mentor</button>
-          <button type="button" class="button button-secondary" data-demo="mentee">Mentee</button>
+        <div id="liveLogin" hidden>
+          <p class="fine"><button type="button" class="button button-ghost" id="forgotPassword">Forgot password?</button></p>
+          <p class="fine">New here? Your programme lead sends you an invitation.</p>
         </div>
-        <p class="fine">Preview · data stays on this device</p>
+        <div id="demoLogin">
+          <div class="divider"><span>or try a demo</span></div>
+          <div class="demo-row">
+            <button type="button" class="button button-secondary" data-demo="lead">Lead</button>
+            <button type="button" class="button button-secondary" data-demo="mentor">Mentor</button>
+            <button type="button" class="button button-secondary" data-demo="mentee">Mentee</button>
+          </div>
+          <p class="fine">Preview · data stays on this device</p>
+        </div>
       </div>
     </section>
   </main>

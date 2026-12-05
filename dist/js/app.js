@@ -1,4 +1,5 @@
 import * as api from './api.js';
+const LIVE = api.BACKEND.mode === 'supabase';
 import { RUBRIC, STAGES, CURRICULUM, AGENDA, FEEDBACK_FORMULA, FIRST_QUESTIONS, PRACTICE_KINDS, RESOURCE_KINDS } from './data.js';
 
 // ================= Helpers =================
@@ -411,7 +412,9 @@ PAGES.settings = () => {
         ${toggle('at_risk', 'Flag inactive pairs', p.automations?.at_risk)}
         ${field('After how many days', input('at_risk_days', p.at_risk_days, 'type="number" min="5" max="60" required'))}`)}
       </div><div class="form-actions"><button class="button button-primary" type="submit">${icon('check')}<span>Save changes</span></button></div></form>
-      ${panel('Data', `<div class="button-row">${btn('Export backup', 'exportData', { ico: 'download' })}${btn('Import backup', 'importData', { ico: 'upload' })}${btn('Load demo data', 'resetDemo', { ico: 'sparkle' })}${btn('Start empty', 'clearAll', { variant: 'ghost danger' })}</div><p class="fine">Preview · data is stored on this device until the backend is connected.</p>`)}`,
+      ${LIVE
+        ? panel('Data', `<div class="button-row">${btn('Export backup', 'exportData', { ico: 'download' })}</div><p class="fine">Data is saved to your programme’s database and shared with your mentors and mentees.</p>`)
+        : panel('Data', `<div class="button-row">${btn('Export backup', 'exportData', { ico: 'download' })}${btn('Import backup', 'importData', { ico: 'upload' })}${btn('Load demo data', 'resetDemo', { ico: 'sparkle' })}${btn('Start empty', 'clearAll', { variant: 'ghost danger' })}</div><p class="fine">Demo · data is stored on this device only.</p>`)}`,
   };
 };
 
@@ -450,9 +453,9 @@ function navigate(r, opts = {}) {
 }
 
 async function refresh() {
-  S = await api.loadAll();
-  me = api.auth.current();
+  me = await api.auth.current();
   if (!me) return showLogin();
+  S = await api.loadAll();
   render();
 }
 
@@ -526,7 +529,7 @@ function participantForm(p = {}) {
         else if (want && cur && cur.mentor_id !== want) await api.update('matches', cur.id, { mentor_id: want });
         else if (!want && cur) await api.remove('matches', cur.id);
       }
-      toast(isNew ? `${rec.name} added` : 'Saved');
+      toast(isNew ? (LIVE ? `${rec.name} added · create their login in Supabase` : `${rec.name} added`) : 'Saved');
     },
   });
 }
@@ -695,7 +698,7 @@ const ACTIONS = {
   go: (d) => navigate(d.to, { tab: d.tab }),
   seg: (d) => { F[d.key] = d.val; render(); },
   account: () => accountModal(),
-  signOut: () => { api.auth.signOut(); showLogin(); },
+  signOut: async () => { await api.auth.signOut(); showLogin(); },
   viewProgress: (d) => { F.progressMentee = d.id; if (route !== 'progress') navigate('progress'); else { render({ focus: true }); window.scrollTo({ top: 0 }); } },
   progressBack: () => { F.progressMentee = ''; render({ focus: true }); },
 
@@ -743,22 +746,47 @@ function showLogin() {
   $('#appShell').hidden = true;
   $('#loginScreen').hidden = false;
   document.title = 'MentorFlow';
-  history.replaceState(null, '', location.pathname);
+  history.replaceState(null, '', location.pathname + location.search);
 }
 function showApp() {
   $('#loginScreen').hidden = true;
   $('#appShell').hidden = false;
   const h = location.hash.slice(1);
   navigate(ROUTES[h] ? h : 'home');
+  if (api.auth.needsPassword) passwordModal();
 }
-async function signIn(email) {
+async function signIn(email, password = '') {
   const err = $('#loginError');
   err.hidden = true;
   try {
-    me = await api.auth.signIn(email, '', true);
+    me = await api.auth.signIn(email, password, true);
     S = await api.loadAll();
     showApp();
     toast(`Welcome, ${firstName(me.name)}`);
+  } catch (e) { err.textContent = e.message; err.hidden = false; }
+}
+// Shown after opening an invite or password-reset link.
+function passwordModal() {
+  openModal({
+    title: 'Choose a password', submit: 'Save password',
+    body: `<p class="fine">You’ll use this with ${esc(me.email)} to sign in next time.</p>
+      ${field('New password', input('password', '', 'type="password" minlength="8" required autocomplete="new-password"'))}
+      ${field('Repeat password', input('password2', '', 'type="password" minlength="8" required autocomplete="new-password"'))}`,
+    async onSubmit(d) {
+      if (d.password !== d.password2) throw new Error('The passwords don’t match.');
+      await api.auth.setPassword(d.password);
+      toast('Password saved');
+    },
+  });
+}
+async function forgotPassword() {
+  const err = $('#loginError');
+  const email = $('#loginEmail').value.trim();
+  if (!email) { err.textContent = 'Enter your email above first.'; err.hidden = false; return; }
+  try {
+    await api.auth.resetPassword(email);
+    err.hidden = true;
+    toast('If that email is registered, a reset link is on its way');
   } catch (e) { err.textContent = e.message; err.hidden = false; }
 }
 
@@ -786,7 +814,7 @@ function wire() {
       } catch (err) { const el = $('#modal .form-error'); el.textContent = err.message || 'Could not save.'; el.hidden = false; }
       finally { if (b.isConnected) b.disabled = false; }
     } else if (form.dataset.form === 'settings') await saveSettings(form);
-    else if (form.id === 'loginForm') await signIn($('#loginEmail').value);
+    else if (form.id === 'loginForm') await signIn($('#loginEmail').value, $('#loginPassword').value);
   });
 
   document.addEventListener('input', (e) => {
@@ -821,12 +849,24 @@ function wire() {
     if (!email) { $('#loginError').textContent = `No ${role} in this programme yet.`; $('#loginError').hidden = false; return; }
     signIn(email);
   }));
+  $('#forgotPassword')?.addEventListener('click', forgotPassword);
 }
 
 async function start() {
-  S = await api.loadAll();
+  $('#liveLogin').hidden = !LIVE;
+  $('#demoLogin').hidden = LIVE;
   wire();
-  me = api.auth.current();
-  if (me) showApp(); else showLogin();
+  try {
+    if (!LIVE) S = await api.loadAll(); // demo buttons need the local data before sign-in
+    me = await api.auth.current();
+    if (!me) return showLogin();
+    if (LIVE) S = await api.loadAll();
+    showApp();
+  } catch (e) {
+    console.error(e);
+    showLogin();
+    $('#loginError').textContent = e.message || 'Could not connect. Refresh to try again.';
+    $('#loginError').hidden = false;
+  }
 }
 start();
