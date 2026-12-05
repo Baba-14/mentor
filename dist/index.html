@@ -2,122 +2,94 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#163c30">
-  <title>MentorFlow — Programme intelligence</title>
-  <meta name="description" content="A thoughtful workspace for mentorship programmes, people, sessions, goals and outcomes.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143a2e">
+  <title>MentorFlow</title>
+  <meta name="description" content="Coordinate an 8-week public-speaking mentorship.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cde850'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial' font-weight='800' font-size='17' text-anchor='middle' fill='%230e2d24'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="i-match" viewBox="0 0 24 24"><path d="M8 12h8M12 8l4 4-4 4"/><path d="M7 5H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h2M17 5h2a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-2"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
-    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m15 9 6-6M17 3h4v4"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1v.1h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1-.4h-.1v-4H3A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1v-.1h4V3A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.18.38.39.72.6 1 .29.34.64.54 1 .6h.1v4H21a1.7 1.7 0 0 0-1.6.4Z"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M14 21h-4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7 9 7V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5ZM12 6.5v14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
-    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4Z"/><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.4 4.1 4.1 1.4-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4Z"/><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8Z"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   </svg>
 
-  <section class="login-screen" id="loginScreen">
-    <div class="login-atmosphere"></div>
-    <div class="login-layout">
-      <div class="login-story">
-        <a class="login-brand" href="#" aria-label="MentorFlow"><span class="brand-mark">M</span><span>MentorFlow</span></a>
-        <div class="story-copy">
-          <span class="story-kicker"><svg class="icon"><use href="#i-sparkle"/></svg> Mentorship, beautifully coordinated</span>
-          <h1>Every relationship.<br>Moving forward.</h1>
-          <p>One calm, intelligent workspace for the people, conversations and outcomes that make mentorship matter.</p>
-          <div class="story-proof"><div><strong>48</strong><span>people supported</span></div><div><strong>88%</strong><span>successfully matched</span></div><div><strong>4.6</strong><span>participant rating</span></div></div>
-        </div>
-        <p class="login-quote">“The best programmes feel personal, even at scale.”</p>
+  <!-- Sign in -->
+  <main class="login" id="loginScreen" hidden>
+    <section class="login-story">
+      <span class="brand"><span class="mark" aria-hidden="true">M</span>MentorFlow</span>
+      <div class="story">
+        <h1>Find your voice.<br>Week by week.</h1>
+        <div class="story-stats"><div><b>8</b><span>weeks</span></div><div><b>60</b><span>min sessions</span></div><div><b>7</b><span>skills scored</span></div></div>
       </div>
-      <div class="login-panel-wrap">
-        <div class="login-panel">
-          <div class="login-heading"><span class="login-orb"><svg class="icon"><use href="#i-lock"/></svg></span><h2>Welcome back</h2><p>Sign in to your programme workspace.</p></div>
-          <form id="loginForm" class="login-form">
-            <label>Email address<div class="input-shell"><svg class="icon"><use href="#i-mail"/></svg><input id="loginEmail" type="email" autocomplete="email" placeholder="you@organisation.com" required></div></label>
-            <label>Password<div class="input-shell"><svg class="icon"><use href="#i-lock"/></svg><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="4" required><button class="field-icon" id="togglePassword" type="button" aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button></div></label>
-            <div class="login-options"><label class="check-label"><input type="checkbox" checked>Keep me signed in</label><button class="link-button" id="forgotPassword" type="button">Forgot password?</button></div>
-            <button class="login-submit" type="submit"><span>Sign in</span><svg class="icon"><use href="#i-arrow"/></svg></button>
-          </form>
-          <div class="login-divider"><span>or</span></div>
-          <button class="workspace-login" id="workspaceLogin" type="button"><span class="workspace-logo">M</span>Continue with workspace</button>
-          <p class="login-note"><svg class="icon"><use href="#i-lock"/></svg> Protected programme access</p>
+    </section>
+    <section class="login-side">
+      <div class="login-card">
+        <h2>Welcome back</h2>
+        <form id="loginForm">
+          <label class="field"><span>Email</span><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label class="field"><span>Password</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+          <button class="button button-primary button-block" type="submit"><span>Sign in</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="divider"><span>or try a demo</span></div>
+        <div class="demo-row">
+          <button type="button" class="button button-secondary" data-demo="lead">Lead</button>
+          <button type="button" class="button button-secondary" data-demo="mentor">Mentor</button>
+          <button type="button" class="button button-secondary" data-demo="mentee">Mentee</button>
         </div>
-        <p class="login-footer">Need access? <button class="link-button" id="requestAccess" type="button">Contact your programme administrator</button></p>
+        <p class="fine">Preview · data stays on this device</p>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <div class="app-shell" id="appShell" hidden>
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#overview" aria-label="MentorFlow home"><span class="brand-mark">M</span><span>MentorFlow</span></a>
-      <div class="programme-switcher"><span class="eyebrow">Active programme</span><button class="programme-button" type="button"><span><b>Future Leaders</b><small>2026 Cohort</small></span><svg class="icon"><use href="#i-chevron"/></svg></button></div>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <button class="nav-item active" data-page="overview"><svg class="icon"><use href="#i-home"/></svg><span>Overview</span></button>
-        <button class="nav-item" data-page="participants"><svg class="icon"><use href="#i-users"/></svg><span>Participants</span><span class="nav-count">48</span></button>
-        <button class="nav-item" data-page="matches"><svg class="icon"><use href="#i-match"/></svg><span>Matches</span></button>
-        <button class="nav-item" data-page="sessions"><svg class="icon"><use href="#i-calendar"/></svg><span>Sessions</span></button>
-        <button class="nav-item" data-page="goals"><svg class="icon"><use href="#i-target"/></svg><span>Goals & plans</span></button>
-        <button class="nav-item" data-page="resources"><svg class="icon"><use href="#i-book"/></svg><span>Resources</span></button>
-        <button class="nav-item" data-page="reports"><svg class="icon"><use href="#i-chart"/></svg><span>Reports</span></button>
-      </nav>
-      <div class="sidebar-bottom"><button class="nav-item" data-page="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Programme settings</span></button><div class="user-card"><div class="avatar avatar-dark">AM</div><span><b>Ama Mensah</b><small>Programme manager</small></span><button class="icon-button" id="logoutButton" aria-label="Sign out"><svg class="icon"><use href="#i-logout"/></svg></button></div></div>
+  <!-- App -->
+  <div class="app" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true">M</span>MentorFlow</a>
+      <div class="programme"><b id="progName"></b><small id="progMeta"></small><div class="progress lime"><span id="progBar"></span></div></div>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div class="user"><span class="user-card" id="userCard"></span><button type="button" class="icon-button" data-act="signOut" aria-label="Sign out" title="Sign out"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></button></div>
     </aside>
-
     <main class="main">
       <header class="topbar">
-        <button class="mobile-menu" id="menuButton" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
-        <div class="topbar-title"><span class="eyebrow" id="pageEyebrow">Programme command centre</span><h1 id="pageTitle">Good afternoon, Ama.</h1></div>
-        <div class="topbar-actions"><button class="icon-button notification" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span></span></button><button class="button button-secondary" id="exportButton"><svg class="icon"><use href="#i-export"/></svg><span>Export report</span></button><button class="button button-primary" id="quickAddButton"><svg class="icon"><use href="#i-plus"/></svg><span>Quick add</span></button></div>
+        <div class="topbar-title">
+          <button type="button" class="back" id="pageBack" data-act="progressBack" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Progress</button>
+          <h1 id="pageTitle" tabindex="-1"></h1>
+          <p id="pageSub"></p>
+        </div>
+        <div class="topbar-actions"><span id="pageActions"></span><button type="button" class="avatar-btn" id="mobileAvatar" data-act="account" aria-label="Account"></button></div>
       </header>
-
-      <section class="page active" id="page-overview">
-        <div class="hero-row"><p>Here’s how the cohort is moving. Three matches need your attention this week.</p><div class="date-pill"><span>Programme timeline</span><b>Week 6 of 12</b></div></div>
-        <div class="metric-grid">
-          <article class="metric-card"><div class="metric-head"><span class="metric-icon coral"><svg class="icon"><use href="#i-users"/></svg></span><span class="trend up">+8 this month</span></div><strong>48</strong><p>Active participants</p><div class="mini-stack"><span class="mentor-segment" style="width:46%"></span><span class="mentee-segment" style="width:54%"></span></div><small>22 mentors · 26 mentees</small></article>
-          <article class="metric-card"><div class="metric-head"><span class="metric-icon green"><svg class="icon"><use href="#i-match"/></svg></span><span class="trend">88% matched</span></div><strong>21</strong><p>Active matches</p><div class="progress"><span style="width:88%"></span></div><small>3 mentees awaiting a match</small></article>
-          <article class="metric-card"><div class="metric-head"><span class="metric-icon blue"><svg class="icon"><use href="#i-calendar"/></svg></span><span class="trend up">+12%</span></div><strong>73</strong><p>Sessions completed</p><div class="spark" aria-label="Session trend"><i style="height:32%"></i><i style="height:54%"></i><i style="height:43%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:90%"></i></div><small>18 sessions scheduled next</small></article>
-          <article class="metric-card"><div class="metric-head"><span class="metric-icon gold"><svg class="icon"><use href="#i-target"/></svg></span><span class="trend up">On track</span></div><strong>67%</strong><p>Goal progress</p><div class="progress gold-progress"><span style="width:67%"></span></div><small>14 milestones completed this week</small></article>
-        </div>
-        <div class="dashboard-grid">
-          <article class="panel progress-panel"><div class="panel-header"><div><span class="eyebrow">Programme health</span><h2>Cohort progress</h2></div><button class="text-button" data-go="reports">View report</button></div><div class="donut-row"><div class="donut"><div><strong>78%</strong><span>healthy</span></div></div><div class="health-legend"><div><span class="dot dot-green"></span><p><b>16 matches</b><small>On track</small></p><strong>76%</strong></div><div><span class="dot dot-gold"></span><p><b>3 matches</b><small>Need attention</small></p><strong>14%</strong></div><div><span class="dot dot-coral"></span><p><b>2 matches</b><small>At risk</small></p><strong>10%</strong></div></div></div><div class="insight"><svg class="icon"><use href="#i-sparkle"/></svg><p><b>Strong momentum</b><br>Session completion is 12% higher than the previous cohort.</p></div></article>
-          <article class="panel"><div class="panel-header"><div><span class="eyebrow">Action needed</span><h2>Attention queue</h2></div><span class="badge badge-coral">5 items</span></div><div class="attention-list" id="attentionList"><button class="attention-item"><span class="attention-icon coral"><svg class="icon"><use href="#i-alert"/></svg></span><span><b>Two matches haven’t met</b><small>14+ days since their last session</small></span><span>2</span></button><button class="attention-item"><span class="attention-icon gold"><svg class="icon"><use href="#i-match"/></svg></span><span><b>Three mentees unmatched</b><small>Ready for mentor recommendations</small></span><span>3</span></button><button class="attention-item"><span class="attention-icon blue"><svg class="icon"><use href="#i-check"/></svg></span><span><b>Six check-ins due</b><small>Send the monthly pulse survey</small></span><span>6</span></button></div></article>
-          <article class="panel sessions-panel"><div class="panel-header"><div><span class="eyebrow">Coming up</span><h2>Next sessions</h2></div><button class="text-button" data-go="sessions">View calendar</button></div><div class="session-list" id="upcomingSessions"></div></article>
-          <article class="panel activity-panel"><div class="panel-header"><div><span class="eyebrow">Live updates</span><h2>Recent activity</h2></div><button class="icon-button" aria-label="More activity options"><svg class="icon"><use href="#i-more"/></svg></button></div><div class="activity-list"><div class="activity-item"><div class="avatar avatar-mint">EA</div><p><b>Efua & Daniel</b> completed a session<small>“Career mapping” · 32 minutes ago</small></p></div><div class="activity-item"><div class="avatar avatar-coral">KA</div><p><b>Kwame A.</b> completed a goal<small>“Update professional portfolio” · 2 hours ago</small></p></div><div class="activity-item"><div class="avatar avatar-blue">AB</div><p><b>Akosua & Ben</b> were matched<small>Matched by Ama · Yesterday</small></p></div></div></article>
-        </div>
-      </section>
-
-      <section class="page" id="page-participants"><div class="section-heading"><div><h2>Participants</h2><p>Manage every mentor and mentee in the programme.</p></div><button class="button button-primary" data-action="participant"><svg class="icon"><use href="#i-plus"/></svg><span>Add participant</span></button></div><div class="toolbar"><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="participantSearch" type="search" placeholder="Search by name, role or focus area"></div><select id="roleFilter"><option value="all">All roles</option><option value="Mentor">Mentors</option><option value="Mentee">Mentees</option></select></div><div class="table-card"><table><thead><tr><th>Participant</th><th>Role</th><th>Focus area</th><th>Status</th><th>Joined</th></tr></thead><tbody id="participantRows"></tbody></table></div></section>
-      <section class="page" id="page-matches"><div class="section-heading"><div><h2>Mentorship matches</h2><p>Build, monitor and support strong mentor–mentee relationships.</p></div><button class="button button-primary" data-action="match"><svg class="icon"><use href="#i-plus"/></svg><span>Create match</span></button></div><div class="match-grid" id="matchGrid"></div></section>
-      <section class="page" id="page-sessions"><div class="section-heading"><div><h2>Sessions</h2><p>Coordinate meetings, agendas, notes and follow-ups.</p></div><button class="button button-primary" data-action="session"><svg class="icon"><use href="#i-plus"/></svg><span>Schedule session</span></button></div><div class="calendar-strip" id="calendarStrip"></div><div class="session-board" id="sessionBoard"></div></section>
-      <section class="page" id="page-goals"><div class="section-heading"><div><h2>Goals & development plans</h2><p>Turn mentorship conversations into visible progress.</p></div><button class="button button-primary" data-action="goal"><svg class="icon"><use href="#i-plus"/></svg><span>Add goal</span></button></div><div class="goal-stats"><div><strong>32</strong><span>Active goals</span></div><div><strong>67%</strong><span>Average progress</span></div><div><strong>14</strong><span>Completed this month</span></div></div><div class="goal-grid" id="goalGrid"></div></section>
-      <section class="page" id="page-resources"><div class="section-heading"><div><h2>Resource library</h2><p>Give every participant the tools for better mentorship.</p></div><button class="button button-primary" data-action="resource"><svg class="icon"><use href="#i-plus"/></svg><span>Add resource</span></button></div><div class="resource-grid" id="resourceGrid"></div></section>
-      <section class="page" id="page-reports"><div class="section-heading"><div><h2>Programme reports</h2><p>Understand engagement, outcomes and where support is needed.</p></div><button class="button button-secondary" id="downloadButton"><svg class="icon"><use href="#i-export"/></svg><span>Download summary</span></button></div><div class="report-grid"><article class="panel report-wide"><div class="panel-header"><div><span class="eyebrow">Weekly engagement</span><h2>Sessions completed</h2></div><span class="badge badge-green">+12%</span></div><div class="bar-chart" id="barChart"></div></article><article class="panel"><span class="eyebrow">Satisfaction</span><h2>Participant pulse</h2><div class="score-ring"><strong>4.6</strong><span>out of 5</span></div><p class="muted center">Based on 41 responses</p></article><article class="panel report-wide"><span class="eyebrow">Outcome progress</span><h2>Goals by focus area</h2><div class="outcome-bars" id="outcomeBars"></div></article></div></section>
-      <section class="page" id="page-settings"><div class="section-heading"><div><h2>Programme settings</h2><p>Define programme structure, expectations and communications.</p></div></div><div class="settings-grid"><article class="panel"><h2>Programme details</h2><label>Programme name<input value="Future Leaders 2026"></label><label>Programme duration<select><option>12 weeks</option><option>6 months</option><option>12 months</option></select></label><label>Session frequency<select><option>Every two weeks</option><option>Weekly</option><option>Monthly</option></select></label><button class="button button-primary save-settings"><svg class="icon"><use href="#i-check"/></svg><span>Save changes</span></button></article><article class="panel"><h2>Automated support</h2><div class="toggle-row"><span><b>Session reminders</b><small>Notify pairs 24 hours before meetings</small></span><input type="checkbox" checked></div><div class="toggle-row"><span><b>Monthly pulse check</b><small>Collect relationship health feedback</small></span><input type="checkbox" checked></div><div class="toggle-row"><span><b>At-risk alerts</b><small>Flag inactive relationships automatically</small></span><input type="checkbox" checked></div></article></div></section>
+      <div id="view" class="view"></div>
     </main>
+    <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
   </div>
 
-  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><span class="eyebrow">Add to the programme</span><h2 id="modalTitle">Quick add</h2><form id="quickAddForm"><label>What are you adding?<select name="type" id="itemType"><option value="participant">Participant</option><option value="session">Session</option><option value="goal">Goal</option><option value="match">Match</option><option value="resource">Resource</option></select></label><label id="nameLabel">Name or title<input name="name" required placeholder="Enter a name"></label><label>Details<textarea name="details" rows="3" placeholder="Add useful context"></textarea></label><div class="form-row"><label>Date<input name="date" type="date"></label><label>Owner<input name="owner" placeholder="Programme member"></label></div><button class="button button-primary full" type="submit"><svg class="icon"><use href="#i-plus"/></svg><span>Add to programme</span></button></form></section></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js"></script>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
 </body>
 </html>
