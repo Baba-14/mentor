@@ -7,3 +7,7 @@
 
 export const SUPABASE_URL = 'https://yswynplxghvaxakamyll.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_5kjH9G76C_oc9k_pysDFQg_T360Srxl';
+
+// FastAPI backend (backend/). Runs on the lead's computer for now; change to the
+// hosted address once it's deployed. Only needed for invites.
+export const API_URL = 'http://localhost:8001';

@@ -35,19 +35,21 @@ Browser (dist/)  ──►  Supabase   data, sign-in, access rules (RLS)
 ### A. Get the app running for a pilot
 - [x] Supabase project, tables, access rules
 - [x] App connected to Supabase (sign-in, shared data); demo still at `?demo`
-- [ ] Commit and push (with the email placeholder back in `setup_lead.sql`)
-- [ ] Create the lead login in Supabase and sign in
-- [ ] Put the front end online on a free static host. Set Supabase → Auth → URL Configuration → Site URL to that address
+- [x] Commit and push (with the email placeholder back in `setup_lead.sql`)
+- [x] Create the lead login in Supabase and sign in
+- [x] Front end online at https://mentor-alpha-green.vercel.app (Vercel, deploys on push to `main`)
+- [ ] Supabase → Auth → URL Configuration: Site URL + Redirect URLs set to that address
 - [ ] Email sending: custom SMTP (e.g. Resend, free tier). Supabase's built-in mailer won't email people outside the project team
 - [ ] Add 1 test mentor and 1 test mentee and try every screen as each
 - [ ] Backups: free Supabase has no downloadable backups, so run a weekly `pg_dump` (script to come)
 - [ ] Keep the project awake: free Supabase projects pause after 7 days without activity
 
 ### B. FastAPI (runs locally for now)
-- [ ] `backend/` scaffold: settings from `.env`, SQLAlchemy, JWT check, tests
-- [ ] `POST /invite`: lead adds a person, which creates the login and emails a set-password link
-- [ ] Reminder script: email 24h before each session, plus the weekly practice nudge
-- [ ] Backup script (`pg_dump`) and a keep-awake check
+- [x] `backend/` scaffold: settings from `.env`, SQLAlchemy, JWT check, tests
+- [x] `POST /invite` + “Send invite” button in the app (emails the link, or shows it to share)
+- [x] Reminder script: email the day before each session, plus the weekly practice nudge
+- [x] Backup script (`pg_dump`). Running it weekly also keeps the free project awake
+- [ ] Fill in `backend/.env` and schedule the jobs (see `backend/README.md`)
 
 ### C. Later
 - [ ] Host FastAPI (Render, Railway, Fly.io) so reminders run when the computer is off

@@ -7,7 +7,7 @@
 // The mode comes from config.js; add ?demo to the URL to force the demo.
 
 import { makeSeed } from './data.js';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_KEY, API_URL } from './config.js';
 
 const forceDemo = new URLSearchParams(location.search).has('demo');
 export const BACKEND = { mode: SUPABASE_URL && SUPABASE_KEY && !forceDemo ? 'supabase' : 'local' };
@@ -100,6 +100,8 @@ const local = {
     const { programme } = read();
     write({ programme, ...Object.fromEntries(TABLES.map((t) => [t, []])) });
   },
+
+  async invite() { throw new Error('Invites aren’t available in the demo.'); },
 
   auth: {
     needsPassword: false,
@@ -236,6 +238,26 @@ function makeRemote() {
     async resetDemo() { throw new Error('Demo data can’t be loaded into the live database.'); },
     async clearAll() { throw new Error('Not available once the database is connected.'); },
 
+    // FastAPI: create the person's login and email (or return) a set-password link.
+    async invite(profileId) {
+      const sb = await client();
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) throw new Error('Sign in again first.');
+      let res;
+      try {
+        res = await fetch(`${API_URL}/invite`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+          body: JSON.stringify({ profile_id: profileId }),
+        });
+      } catch {
+        throw new Error('Can’t reach the MentorFlow backend. Start it on your computer (see backend/README.md).');
+      }
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(typeof body.detail === 'string' ? body.detail : `Invite failed (${res.status}).`);
+      return body; // { email, sent, new_login, link }
+    },
+
     auth: {
       // True when the visitor arrived from an invite or reset link and must choose a password.
       needsPassword: linkType === 'invite' || linkType === 'recovery',
@@ -288,4 +310,5 @@ export const exportData = () => impl.exportData();
 export const importData = (...a) => impl.importData(...a);
 export const resetDemo = () => impl.resetDemo();
 export const clearAll = () => impl.clearAll();
+export const invite = (id) => impl.invite(id);
 export const auth = impl.auth;

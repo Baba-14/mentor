@@ -514,7 +514,7 @@ function participantForm(p = {}) {
       ${field('Mentor', select('mentor_id', mentorOpts, m?.mentor_id || ''), `data-only="mentee" ${role === 'mentor' ? 'hidden' : ''}`)}
       ${row2(field('Focus', input('focus', p.focus, 'maxlength="80" placeholder="e.g. Interviews"')), field('Goal', input('goal', p.goal, 'maxlength="140" placeholder="Optional"')))}
       ${toggle('recording_consent', 'Can be recorded', p.recording_consent ?? true)}`,
-    footer: isNew ? '' : footBtn('Remove', 'deleteParticipant', p.id, true),
+    footer: isNew ? '' : `${footBtn('Remove', 'deleteParticipant', p.id, true)}${LIVE ? footBtn(p.user_id ? 'Resend invite' : 'Send invite', 'invitePerson', p.id) : ''}`,
     async onSubmit(d) {
       const email = clean(d.email).toLowerCase();
       if (S.participants.some((x) => x.id !== p.id && x.email.toLowerCase() === email) || S.programme.lead.email.toLowerCase() === email) throw new Error('That email is already in use.');
@@ -529,7 +529,8 @@ function participantForm(p = {}) {
         else if (want && cur && cur.mentor_id !== want) await api.update('matches', cur.id, { mentor_id: want });
         else if (!want && cur) await api.remove('matches', cur.id);
       }
-      toast(isNew ? (LIVE ? `${rec.name} added · create their login in Supabase` : `${rec.name} added`) : 'Saved');
+      if (isNew && LIVE) afterSave = () => sendInvite(saved.id);
+      toast(isNew ? `${rec.name} added` : 'Saved');
     },
   });
 }
@@ -694,11 +695,35 @@ async function confirmDelete(msg, table, id) {
   await refresh();
 }
 
+let inviteLink = '';
+let afterSave = null; // runs once after a modal form saves and the page refreshes
+
+async function sendInvite(id) {
+  const p = findIn('participants', id);
+  toast(`Inviting ${firstName(p.name)}…`);
+  const r = await api.invite(id);
+  await refresh();
+  if (r.sent) return toast(`Invite emailed to ${r.email}`);
+  inviteLink = r.link;
+  const why = r.email_error || 'Email isn’t set up yet.';
+  openModal({
+    title: `Invite ${firstName(p.name)}`,
+    body: `<p>${esc(why)} Send this link to ${esc(p.name)} yourself (WhatsApp, text or email). It lets them choose a password, and works once.</p>
+      ${field('Invite link', `<input id="inviteLink" value="${esc(r.link)}" readonly>`)}`,
+    footer: footBtn('Copy link', 'copyInvite', id),
+  });
+  $('#inviteLink').select();
+}
 const ACTIONS = {
   go: (d) => navigate(d.to, { tab: d.tab }),
   seg: (d) => { F[d.key] = d.val; render(); },
   account: () => accountModal(),
   signOut: async () => { await api.auth.signOut(); showLogin(); },
+  invitePerson: (d) => sendInvite(d.id),
+  copyInvite: async () => {
+    await navigator.clipboard.writeText(inviteLink);
+    toast('Link copied');
+  },
   viewProgress: (d) => { F.progressMentee = d.id; if (route !== 'progress') navigate('progress'); else { render({ focus: true }); window.scrollTo({ top: 0 }); } },
   progressBack: () => { F.progressMentee = ''; render({ focus: true }); },
 
@@ -810,7 +835,12 @@ function wire() {
       const b = form.querySelector('[type=submit]');
       b.disabled = true;
       try {
-        if ((await submitHandler(Object.fromEntries(new FormData(form)), form)) !== false) { closeModal(); await refresh(); }
+        if ((await submitHandler(Object.fromEntries(new FormData(form)), form)) !== false) {
+          closeModal();
+          await refresh();
+          const next = afterSave; afterSave = null;
+          if (next) await next().catch((err) => toast(err.message, 'error'));
+        }
       } catch (err) { const el = $('#modal .form-error'); el.textContent = err.message || 'Could not save.'; el.hidden = false; }
       finally { if (b.isConnected) b.disabled = false; }
     } else if (form.dataset.form === 'settings') await saveSettings(form);
